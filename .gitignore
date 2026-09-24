@@ -46,5 +46,4 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
-lib/modul_04/
-lib/modul_app4.dart
+
