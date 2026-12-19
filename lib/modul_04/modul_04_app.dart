@@ -1,10 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'modul_04/screens/announcement_list_screen.dart';
-
-void main() {
-  runApp(const Modul04App());
-}
+import 'screens/announcement_list_screen.dart';
 
 class Modul04App extends StatelessWidget {
   const Modul04App({super.key});
@@ -22,3 +18,4 @@ class Modul04App extends StatelessWidget {
     );
   }
 }
+

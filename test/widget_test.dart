@@ -1,30 +1,24 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:poliwangi_academic_dashboard/main.dart';
+import 'package:poliwangi_academic_dashboard/modul_02/modul_02_app.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('Dashboard Modul 02 tampil dan tema dapat diganti',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(const Modul02App());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    // Judul AppBar tampil.
+    expect(find.text('Dashboard Akademik TRPL'), findsOneWidget);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+    // Awalnya mode terang: ikon yang tampil adalah bulan.
+    expect(find.byIcon(Icons.dark_mode_rounded), findsOneWidget);
+
+    // Ketuk ikon, lalu ikon berganti menjadi matahari.
+    await tester.tap(find.byIcon(Icons.dark_mode_rounded));
     await tester.pump();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.byIcon(Icons.light_mode_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.dark_mode_rounded), findsNothing);
   });
 }
