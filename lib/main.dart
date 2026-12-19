@@ -4,6 +4,7 @@ import 'modul_02/modul_02_app.dart';
 import 'modul_03/modul_03_app.dart';
 import 'modul_04/modul_04_app.dart';
 import 'modul_05/modul_05_app.dart';
+import 'modul_06/modul_06_app.dart';
 
 
 const int modulAktif = 7;
@@ -20,6 +21,9 @@ Widget _pilihModul() {
       return const Modul04App();
     case 5:
       return const Modul05App();
+      case 6:
+      return const Modul06App();
+
     default: 
       return const Modul01App();
   }
